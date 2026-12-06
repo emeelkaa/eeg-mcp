@@ -11,9 +11,6 @@ The LLM decides which tools to call and can combine their outputs to investigate
 
 https://github.com/user-attachments/assets/d1eb2fbd-5480-487c-ba58-61b19113ff5a
 
-
-If the video does not play in your viewer, [open assets/demo.mp4](assets/demo.mp4).
-
 ## Example visualizations
 
 **Seizure spectrogram**
@@ -115,8 +112,6 @@ The following results were obtained using `compute_psd` on `chb01_03.edf`, chann
 | Beta | 13–30 Hz | 0.025 | 0.022 |
 | Gamma | 30–45 Hz | 0.007 | 0.039 |
 
-The values reported by Claude were cross-checked against the raw tool outputs and matched exactly.
-
 ## Anomaly detection evaluation
 
 The anomaly detection heuristic was evaluated on seven recordings from patient `chb01`, using a 4-second window and a robust z-score threshold of 3.5.
@@ -147,8 +142,6 @@ These results demonstrate that the heuristic can flag segments overlapping annot
 
 - **Heuristic-based detection:** The anomaly detector uses line length rather than a trained model. It responds to large or rapid signal changes, meaning artifacts such as movement, muscle activity, and electrode pops can also trigger detections.
 - **Limited evaluation:** The evaluation covers only one patient, five seizure-containing recordings, and two seizure-free recordings. Generalization to other patients remains untested.
-- **Lenient detection criterion:** A seizure counts as detected if any flagged segment overlaps its annotated interval on a single channel.
-- **Top-10 segment limit:** `detect_anomalies` returns only the ten highest-ranked segments per channel, potentially underestimating false-alarm rates.
 - **Qualitative model interpretation:** LLM-generated descriptions of spectrograms are approximate. In particular, image-based color interpretation can be unreliable. Quantitative conclusions should be based on `compute_psd` outputs and evaluation results.
 
 ## Troubleshooting
@@ -157,14 +150,24 @@ These results demonstrate that the heuristic can flag segments overlapping annot
 - **Cryptography installation on Intel Macs:** Installation may fail if no prebuilt wheel is available for the newest release. Pinning an older version (e.g., `cryptography<45`) worked in testing.
 - **Unexpected MCP protocol errors:** Avoid using `print()` in `server.py`. With stdio transport, standard output is reserved for protocol messages. Use `print(..., file=sys.stderr)` for debugging.
 
-## Future improvements
+## Roadmap
 
-- Multi-channel agreement to reduce false positives by requiring detections across multiple channels.
-- Minimum-duration filtering to eliminate short-lived anomalous segments.
-- Evaluation across additional patients and recordings.
-- Integration of a trained seizure detection model exported to ONNX as an additional MCP tool.
-- Migration to MCP 2.x and a potential TypeScript implementation.
+This is an early prototype. Planned work includes more tools, more applications and a more capable pipeline:
 
-## License
+**Detection**
+- Multi-channel agreement to reduce false positives by requiring detections across several channels.
+- Integration of pretrained or custom seizure detection models (exported to ONNX) as additional MCP tools.
 
-[MIT](LICENSE)
+**Preprocessing tools**
+- Filtering (band-pass, notch) and re-referencing.
+- Artifact handling, such as automated rejection or ICA-based cleaning.
+- Epoching and channel-quality checks.
+
+**More tools and applications**
+- Additional analyses: connectivity, event-related potentials, sleep staging.
+- Support for more formats and datasets beyond EDF and CHB-MIT.
+- Reusable workflows that chain tools into reports.
+
+**Evaluation and infrastructure**
+- Evaluation across additional patients and recordings, with a stricter detection criterion.
+- Migration to MCP 2.x and a possible TypeScript implementation.
