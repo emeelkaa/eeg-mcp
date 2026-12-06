@@ -9,7 +9,8 @@ The LLM decides which tools to call and can combine their outputs to investigate
 
 ## Demo
 
-<video src="assets/demo.mp4" controls muted width="100%"></video>
+https://github.com/user-attachments/assets/d1eb2fbd-5480-487c-ba58-61b19113ff5a
+
 
 If the video does not play in your viewer, [open assets/demo.mp4](assets/demo.mp4).
 
