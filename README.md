@@ -7,17 +7,23 @@ The LLM decides which tools to call and can combine their outputs to investigate
 
 > **Research prototype. Not a medical device and not intended for clinical diagnosis.** Anomaly detection is based on a simple signal-processing heuristic, not a trained seizure detection model.
 
+## Demo
+
+<video src="assets/demo.mp4" controls muted width="100%"></video>
+
+If the video does not play in your viewer, [open assets/demo.mp4](assets/demo.mp4).
+
 ## Example visualizations
 
 **Seizure spectrogram**
 
-[View seizure spectrogram](assets/spectrogram_seizure.png)
+![Seizure spectrogram of FP1-F7 in chb01_03.edf, 2900-3100 s](assets/spectrogram_seizure.png)
 
 *FP1-F7, `chb01_03.edf`, 2900–3100 s. The annotated seizure begins at 2996 s. The spectrogram shows a reduction in 8–14 Hz activity, increased low-frequency (below 8 Hz) power, and elevated 30–45 Hz activity.*
 
 **Baseline spectrogram**
 
-[View baseline spectrogram](assets/spectrogram_baseline.png)
+![Seizure-free baseline spectrogram](assets/spectrogram_baseline.png)
 
 *Seizure-free baseline for comparison.*
 

@@ -145,27 +145,40 @@ def plot_spectrogram(
     vmin: float | None = None,
     vmax: float | None = None,
 ) -> Image:
-    """Plot a spectrogram (0-45 Hz) for one channel and return it as an image.
+    """Plot a spectrogram (0.5-45 Hz) for one channel and return it as an image.
     Optional vmin/vmax (dB) fix the color scale so plots are comparable."""
     x, fs = _segment(filename, channel, tmin, tmax)
-    f, t, Sxx = signal.spectrogram(x, fs=fs, nperseg=int(2 * fs), noverlap=int(1 * fs))
-    m = f <= 45
-    fig, ax = plt.subplots(figsize=(9, 4))
-    mesh = ax.pcolormesh(
-        t + tmin, f[m], 10 * np.log10(Sxx[m] + 1e-12),
-        shading="auto", vmin=vmin, vmax=vmax,
+    f, t, Sxx = signal.spectrogram(
+        x, fs=fs, nperseg=int(2 * fs), noverlap=int(1.5 * fs)
     )
-    fig.colorbar(mesh, ax=ax, label="Power (dB)")
-    ax.set(xlabel="Time (s)", ylabel="Frequency (Hz)", title=f"{channel} | {filename}")
+    m = (f >= 0.5) & (f <= 45)
+    db = 10 * np.log10(Sxx[m] + 1e-12)
+    if vmin is None:
+        vmin = float(np.percentile(db, 2))
+    if vmax is None:
+        vmax = float(np.percentile(db, 99))
+
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    mesh = ax.pcolormesh(
+        t + tmin, f[m], db, shading="gouraud", cmap="magma", vmin=vmin, vmax=vmax
+    )
+    cbar = fig.colorbar(mesh, ax=ax, pad=0.02)
+    cbar.set_label("Power (dB)", fontsize=11)
+    ax.set_xlabel("Time (s)", fontsize=12)
+    ax.set_ylabel("Frequency (Hz)", fontsize=12)
+    ax.set_title(f"{channel} | {filename} | {t[0] + tmin:.0f}-{t[-1] + tmin:.0f} s", fontsize=13)
     fig.tight_layout()
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=110)
-    plt.close(fig)
-    png = buf.getvalue()
+
     out_dir = Path(__file__).parent / "plots"
     out_dir.mkdir(exist_ok=True)
-    (out_dir / f"{Path(filename).stem}_{channel}_{int(tmin)}.png").write_bytes(png)
-    return Image(data=png, format="png")
+    fig.savefig(
+        out_dir / f"{Path(filename).stem}_{channel}_{int(tmin)}.png",
+        dpi=200, bbox_inches="tight",
+    )
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=110, bbox_inches="tight")
+    plt.close(fig)
+    return Image(data=buf.getvalue(), format="png")
 
 
 if __name__ == "__main__":
