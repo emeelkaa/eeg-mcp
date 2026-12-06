@@ -11,13 +11,13 @@ The LLM decides which tools to call and can combine their outputs to investigate
 
 **Seizure spectrogram**
 
-[View seizure spectrogram](https://claude.ai/chat/assets/spectrogram_seizure.png)
+[View seizure spectrogram](assets/spectrogram_seizure.png)
 
 *FP1-F7, `chb01_03.edf`, 2900–3100 s. The annotated seizure begins at 2996 s. The spectrogram shows a reduction in 8–14 Hz activity, increased low-frequency (below 8 Hz) power, and elevated 30–45 Hz activity.*
 
 **Baseline spectrogram**
 
-[View baseline spectrogram](https://claude.ai/chat/assets/spectrogram_baseline.png)
+[View baseline spectrogram](assets/spectrogram_baseline.png)
 
 *Seizure-free baseline for comparison.*
 
