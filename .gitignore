@@ -4,3 +4,4 @@ data/
 .env
 *.edf
 plots/
+.DS_Store
